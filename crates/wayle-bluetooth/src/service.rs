@@ -92,6 +92,8 @@ impl BluetoothService {
             .register_agent(&agent_path, &AgentCapability::DisplayYesNo.to_string())
             .await?;
 
+        agent_manager.request_default_agent(&agent_path).await?;
+
         let BluetoothDiscovery {
             adapters,
             primary_adapter,
